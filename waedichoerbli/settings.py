@@ -183,15 +183,15 @@ CRISPY_TEMPLATE_PACK = 'bootstrap4'
 """
      Juntagrico Settings
 """
-ORGANISATION_NAME = "Wädichörbli"
+ORGANISATION_NAME = "Solawi Oberschwandenhof Wädichörbli"
 ORGANISATION_LONG_NAME = "Genossenschaft Wädichörbli"
 ORGANISATION_ADDRESS = {"name":"Genossenschaft Wädichörbli", 
             "street" : "Obere Schwandenstrasse",
             "number" : "18",
             "zip" : "8833",
             "city" : "Samstagern",
-            "extra" : "Tel. 077 485 67 78"}
-ORGANISATION_PHONE = {"077 485 67 78"}      
+            "extra" : ""}
+ORGANISATION_PHONE = "077 485 67 78"     
       
 """
  Accounting
