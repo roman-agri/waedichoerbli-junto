@@ -217,7 +217,7 @@ CONTACTS = {
     "general": "info@waedichoerbli.ch"
 }
 ORGANISATION_WEBSITE = {
-    'name': "Solawi Oberschwandenhof + Wädichörbli",
+    'name': "Wädichörbli",
     'url': "https://junto.waedichoerbli.ch"
 }
 DEFAULT_FROM_EMAIL = "info@waedichoerbli.ch"
