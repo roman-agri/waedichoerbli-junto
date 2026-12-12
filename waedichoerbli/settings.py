@@ -185,7 +185,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap4'
 """
 ORGANISATION_NAME = "Solawi Oberschwandenhof + Wädichörbli"
 ORGANISATION_LONG_NAME = "Solawi Oberschwandenhof + Wädichörbli"
-ORGANISATION_ADDRESS = {"name":"Solawi Oberschwandenhof + Wädichörbli", 
+ORGANISATION_ADDRESS = {"name":"Genossenschaft Wädichörbli", 
             "street" : "Obere Schwandenstrasse",
             "number" : "18",
             "zip" : "8833",
