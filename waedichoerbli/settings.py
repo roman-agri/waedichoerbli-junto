@@ -289,7 +289,7 @@ DOCUMENTS = [
         BYLAWS,
         'subscription account-signup-accept'
     ),
-    (
+ """   (
         (
             _('Grundlagenpapier der Genossenschaft Wädichörbli'),
             _('das Grundlagenpapier der Genossenschaft Wädichörbli')
@@ -304,7 +304,7 @@ DOCUMENTS = [
         ),
         ACTIVITY_AREA_INFO,
         'subscription account-signup-accept'
-    ),
+    ),"""
 ]
 
 LOGGING = {
