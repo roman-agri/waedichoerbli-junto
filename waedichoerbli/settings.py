@@ -275,9 +275,9 @@ if JUNTAGRICO_STAGING == '1':
 """
 BUSINESS_REGULATIONS = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
 BYLAWS = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
-EXTRA_SUB_INFO = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
+"""EXTRA_SUB_INFO = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
 ACTIVITY_AREA_INFO = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
-
+"""
 DOCUMENTS = [
     (
         (_('Betriebsreglement'), _('das Betriebsreglement')),
