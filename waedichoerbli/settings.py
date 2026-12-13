@@ -4,8 +4,8 @@ Django settings for waedichoerbli project.
 
 import os
 from django.core.mail import send_mail
-from juntagrico import defaults
 from django.utils.translation import gettext_lazy as _
+from juntagrico import defaults
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -278,15 +278,33 @@ BYLAWS = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
 EXTRA_SUB_INFO = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
 ACTIVITY_AREA_INFO = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
 
-DOCUMENTS=[
-    ((_('Betriebsreglement'), _('das Betriebsreglement')), BUSINESS_REGULATIONS, 'membership-signup-accept account subscription account-signup-accept'),
-    ((_('Statuten'), _('die Statuten')), BYLAWS, 'membership-signup-accept account subscription account-signup-accept'),
-    ((_('Grundlagenpapier der Genossenschaft Wädichörbli'), _('das Grundlagenpapier der Genossenschaft Wädichörbli')), EXTRA_SUB_INFO, 'membership-signup-accept account subscription account-signup-accept'),
-    ((_('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'), _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')), ACTIVITY_AREA_INFO, 'membership-signup-accept account subscription account-signup-accept'),
-    """
-    ((_('DSGVO Infos'), _('die DSGVO Infos')), GDPR_INFO, 'account-signup-accept subscription'),
-    ((_('Häufig gestellte Fragen'), FAQ_DOC, 'account subscription'),
-    """
+DOCUMENTS = [
+    (
+        (_('Betriebsreglement'), _('das Betriebsreglement')),
+        BUSINESS_REGULATIONS,
+        'membership-signup-accept account subscription account-signup-accept'
+    ),
+    (
+        (_('Statuten'), _('die Statuten')),
+        BYLAWS,
+        'membership-signup-accept account subscription account-signup-accept'
+    ),
+    (
+        (
+            _('Grundlagenpapier der Genossenschaft Wädichörbli'),
+            _('das Grundlagenpapier der Genossenschaft Wädichörbli')
+        ),
+        EXTRA_SUB_INFO,
+        'membership-signup-accept account subscription account-signup-accept'
+    ),
+    (
+        (
+            _('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'),
+            _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')
+        ),
+        ACTIVITY_AREA_INFO,
+        'membership-signup-accept account subscription account-signup-accept'
+    ),
 ]
 
 #Die GrundlagenPapiere sind fix codiert im templates/juntagrico/signup/member.html & 
