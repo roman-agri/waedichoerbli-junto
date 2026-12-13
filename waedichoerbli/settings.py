@@ -244,9 +244,9 @@ DEPOT_LIST_GENERATION_DAYS = [6]
 """
 VOCABULARY = defaults.german(
               package=('Kiste','Kisten','f'),
-              assignment=('Arbeitseinsatz','Arbeitseinsätze','m')
-              assignment_pl=('Arbeitseinsätze'),
-              } 
+              assignment=('Arbeitseinsatz','Arbeitseinsatz','m')
+              assignment_pl='Arbeitseinsätze',
+              )
 
 """
    Juntagrico-Billing
