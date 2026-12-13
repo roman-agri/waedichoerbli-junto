@@ -282,12 +282,12 @@ DOCUMENTS = [
     (
         (_('Betriebsreglement'), _('das Betriebsreglement')),
         BUSINESS_REGULATIONS,
-        'membership-signup-accept account subscription account-signup-accept'
+        'account-signup account subscription account-signup-accept'
     ),
     (
         (_('Statuten'), _('die Statuten')),
         BYLAWS,
-        'membership-signup-accept account subscription account-signup-accept'
+        'account-signup account subscription account-signup-accept'
     ),
     (
         (
@@ -295,7 +295,7 @@ DOCUMENTS = [
             _('das Grundlagenpapier der Genossenschaft Wädichörbli')
         ),
         EXTRA_SUB_INFO,
-        'membership-signup-accept account subscription account-signup-accept'
+        'account-signup account subscription account-signup-accept'
     ),
     (
         (
@@ -303,16 +303,9 @@ DOCUMENTS = [
             _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')
         ),
         ACTIVITY_AREA_INFO,
-        'membership-signup-accept account subscription account-signup-accept'
+        'account-signup account subscription account-signup-accept'
     ),
 ]
-
-#Die GrundlagenPapiere sind fix codiert im templates/juntagrico/signup/member.html & 
-#                                          templates/juntagrico/snippets/documents.html
-GRUNDLAGEN = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
-ABO_REGELUNGEN="https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
-
-
 
 LOGGING = {
     'version': 1,
