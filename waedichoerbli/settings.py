@@ -191,7 +191,7 @@ ORGANISATION_ADDRESS = {"name":"Genossenschaft Wädichörbli",
             "zip" : "8833",
             "city" : "Samstagern",
             "extra" : "Tel. 077 485 67 78"}
-ORGANISATION_PHONE = {"077 485 67 78"}      
+ORGANISATION_PHONE = "077 485 67 78"     
       
 """
  Accounting
@@ -202,7 +202,7 @@ ORGANISATION_BANK_CONNECTION = {"PC" : "46-110-7",
             "NAME" : "Alternative Bank Schweiz AG",
             "ESR" : "01-9252-0"}
 CURRENCY= "CHF {}"         
-SHARE_PRICE = "300"
+SHARE_PRICE = 300
 
 BUSINESS_YEAR_START = {"day":1, "month":6}
 BUSINESS_YEAR_CANCELATION_MONTH = 2
@@ -232,7 +232,7 @@ EMAILS = {
     Jobs
 """    
 ASSIGNMENT_UNIT = "HOURS"
-ALLOW_JOB_UNSUBSCRIBE="False"
+ALLOW_JOB_UNSUBSCRIBE=False
 
 """
     Depots
@@ -261,7 +261,7 @@ DUEDATE_NOTICE_URL= ""
 """
 
 
-  if os.environ.get('JUNTAGRICO_STAGING') == '1':
+if JUNTAGRICO_STAGING == '1':
     # staging css einbinden
     STYLES['static'].append('waedichoerbli/css/staging.css')
     # staging URL erlauben
