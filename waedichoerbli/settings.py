@@ -282,12 +282,12 @@ DOCUMENTS = [
     (
         (_('Betriebsreglement'), _('das Betriebsreglement')),
         BUSINESS_REGULATIONS,
-        'account-signup account subscription account-signup-accept'
+        'membership-signup-accept subscription account-signup-accept'
     ),
     (
         (_('Statuten'), _('die Statuten')),
         BYLAWS,
-        'account-signup account subscription account-signup-accept'
+        'membership-signup-accept subscription account-signup-accept'
     ),
     (
         (
@@ -295,7 +295,7 @@ DOCUMENTS = [
             _('das Grundlagenpapier der Genossenschaft Wädichörbli')
         ),
         EXTRA_SUB_INFO,
-        'account-signup account subscription account-signup-accept'
+        'membership-signup-accept subscription account-signup-accept'
     ),
     (
         (
@@ -303,7 +303,7 @@ DOCUMENTS = [
             _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')
         ),
         ACTIVITY_AREA_INFO,
-        'account-signup account subscription account-signup-accept'
+        'membership-signup-accept subscription account-signup-accept'
     ),
 ]
 
