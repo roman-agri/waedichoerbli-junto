@@ -15,7 +15,7 @@ SECRET_KEY = os.environ.get('JUNTAGRICO_SECRET_KEY')
 DEBUG = os.environ.get("JUNTAGRICO_DEBUG", 'False')=='True'
 
 # set staging for testing-instance to 1 & ALLOWED_HOSTS add 'waedichoerbli-staging.juntagrico.science'
-JUNTAGRICO_STAGING='0'
+JUNTAGRICO_STAGING='1'
 
 ALLOWED_HOSTS = ['junto.waedichoerbli.ch','waedichoerbli.juntagrico.science','localhost']
 
@@ -32,8 +32,8 @@ INSTALLED_APPS = [
     'waedichoerbli',
     'juntagrico_assignment_request',
     'juntagrico_billing',
-    'juntagrico',  # juntagrico muss neu nach den addons stehen
-    'import_export',  # benötigt ab 1.6
+    'juntagrico',  # juntagrico muss nach den addons stehen
+    'import_export', 
     'impersonate',
     'crispy_forms',
     'adminsortable2',
@@ -183,15 +183,15 @@ CRISPY_TEMPLATE_PACK = 'bootstrap4'
 """
      Juntagrico Settings
 """
-ORGANISATION_NAME = "Solawi Oberschwandenhof + Wädichörbli"
-ORGANISATION_LONG_NAME = "Solawi Oberschwandenhof + Wädichörbli"
+ORGANISATION_NAME = "Wädichörbli"
+ORGANISATION_LONG_NAME = "Genossenschaft Wädichörbli"
 ORGANISATION_ADDRESS = {"name":"Genossenschaft Wädichörbli", 
             "street" : "Obere Schwandenstrasse",
             "number" : "18",
             "zip" : "8833",
             "city" : "Samstagern",
-            "extra" : ""}
-ORGANISATION_PHONE = "077 485 67 78"     
+            "extra" : "Tel. 077 485 67 78"}
+ORGANISATION_PHONE = {"077 485 67 78"}      
       
 """
  Accounting
@@ -201,7 +201,7 @@ ORGANISATION_BANK_CONNECTION = {"PC" : "46-110-7",
             "BIC" : "ABSOCH22",
             "NAME" : "Alternative Bank Schweiz AG",
             "ESR" : "01-9252-0"}
-CURRENCY= "CHF"         
+CURRENCY= "CHF {}"         
 SHARE_PRICE = "300"
 
 BUSINESS_YEAR_START = {"day":1, "month":6}
@@ -217,7 +217,7 @@ CONTACTS = {
     "general": "info@waedichoerbli.ch"
 }
 ORGANISATION_WEBSITE = {
-    'name': "Solawi Oberschwandenhof + Wädichörbli",
+    'name': "Wädichörbli",
     'url': "https://junto.waedichoerbli.ch"
 }
 DEFAULT_FROM_EMAIL = "info@waedichoerbli.ch"
@@ -242,9 +242,10 @@ DEPOT_LIST_GENERATION_DAYS = [6]
 """
    Appereance
 """
-VOCABULARY = {'package': 'Kiste',
-              'assignment' : 'Arbeitseinsatz',
-              'assignment_pl' : 'Arbeitseinsätze',
+VOCABULARY = defaults.german(
+              package=('Kiste','Kisten','f'),
+              assignment=('Arbeitseinsatz','Arbeitseinsätze','m')
+              assignment_pl=('Arbeitseinsätze'),
               } 
 
 """
@@ -259,24 +260,40 @@ DUEDATE_NOTICE_URL= ""
     für Staging kommentar gänsefüsschen bei den codezeilen löschen
 """
 
-"""
+
   if os.environ.get('JUNTAGRICO_STAGING') == '1':
     # staging css einbinden
     STYLES['static'].append('waedichoerbli/css/staging.css')
     # staging URL erlauben
     ALLOWED_HOSTS.append('waedichoerbli-staging.juntagrico.science')
     # E-Mails Deaktivieren
-"""
+
 
 """
    External Documents
 """
 BUSINESS_REGULATIONS = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
 BYLAWS = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
+EXTRA_SUB_INFO = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
+ACTIVITY_AREA_INFO = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
+
+DOCUMENTS=[
+    ((_('Betriebsreglement'), _('das Betriebsreglement')), BUSINESS_REGULATIONS, 'membership-signup-accept account subscription account-signup-accept'),
+    ((_('Statuten'), _('die Statuten')), BYLAWS, 'membership-signup-accept account subscription account-signup-accept'),
+    (_('Grundlagenpapier der Genossenschaft Wädichörbli'), _('das Grundlagenpapier der Genossenschaft Wädichörbli')), EXTRA_SUB_INFO, 'membership-signup-accept account subscription account-signup-accept'),
+    (_('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'), _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')), ACTIVITY_AREA_INFO, 'membership-signup-accept account subscription account-signup-accept'),
+    """
+    ((_('DSGVO Infos'), _('die DSGVO Infos')), GDPR_INFO, 'account-signup-accept subscription'),
+    (_('Häufig gestellte Fragen'), FAQ_DOC, 'account subscription'),
+    """
+]
+
 #Die GrundlagenPapiere sind fix codiert im templates/juntagrico/signup/member.html & 
 #                                          templates/juntagrico/snippets/documents.html
 GRUNDLAGEN = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
 ABO_REGELUNGEN="https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
+
+
 
 LOGGING = {
     'version': 1,
