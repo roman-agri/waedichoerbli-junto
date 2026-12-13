@@ -280,11 +280,11 @@ ACTIVITY_AREA_INFO = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_202
 DOCUMENTS=[
     ((_('Betriebsreglement'), _('das Betriebsreglement')), BUSINESS_REGULATIONS, 'membership-signup-accept account subscription account-signup-accept'),
     ((_('Statuten'), _('die Statuten')), BYLAWS, 'membership-signup-accept account subscription account-signup-accept'),
-    (_('Grundlagenpapier der Genossenschaft Wädichörbli'), _('das Grundlagenpapier der Genossenschaft Wädichörbli')), EXTRA_SUB_INFO, 'membership-signup-accept account subscription account-signup-accept'),
-    (_('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'), _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')), ACTIVITY_AREA_INFO, 'membership-signup-accept account subscription account-signup-accept'),
+    ((_('Grundlagenpapier der Genossenschaft Wädichörbli'), _('das Grundlagenpapier der Genossenschaft Wädichörbli')), EXTRA_SUB_INFO, 'membership-signup-accept account subscription account-signup-accept'),
+    ((_('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'), _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')), ACTIVITY_AREA_INFO, 'membership-signup-accept account subscription account-signup-accept'),
     """
     ((_('DSGVO Infos'), _('die DSGVO Infos')), GDPR_INFO, 'account-signup-accept subscription'),
-    (_('Häufig gestellte Fragen'), FAQ_DOC, 'account subscription'),
+    ((_('Häufig gestellte Fragen'), FAQ_DOC, 'account subscription'),
     """
 ]
 
