@@ -273,13 +273,29 @@ if JUNTAGRICO_STAGING == '1':
 """
    External Documents
 """
-BUSINESS_REGULATIONS = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
-BYLAWS = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
+BETRIEBSREGLEMENT = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
+STATUTEN = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
 GRUNDLAGEN = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
 REGELUNGEN = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
 
 DOCUMENTS = [
    (
+        (
+            _('Betriebsreglement der Genossenschaft Wädichörbli'),
+            _('das Betriebsreglement der Genossenschaft Wädichörbli')
+        ),
+        BETRIEBSREGLEMENT,
+        'subscription account-signup-accept'
+    ),
+   (
+        (
+            _('Statuten der Genossenschaft Wädichörbli'),
+            _('die Statuten der Genossenschaft Wädichörbli')
+        ),
+        STATUTEN,
+        'subscription account-signup-accept'
+    ),
+    (
         (
             _('Grundlagenpapier der Genossenschaft Wädichörbli'),
             _('das Grundlagenpapier der Genossenschaft Wädichörbli')
