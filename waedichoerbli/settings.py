@@ -275,26 +275,16 @@ if JUNTAGRICO_STAGING == '1':
 """
 BUSINESS_REGULATIONS = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
 BYLAWS = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
-EXTRA_SUB_INFO = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
-ACTIVITY_AREA_INFO = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
+GRUNDLAGEN = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
+REGELUNGEN = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
 
 DOCUMENTS = [
-    (
-        (_('Betriebsreglement'), _('das Betriebsreglement')),
-        BUSINESS_REGULATIONS,
-        'subscription account-signup-accept'
-    ),
-    (
-        (_('Statuten'), _('die Statuten')),
-        BYLAWS,
-        'subscription account-signup-accept'
-    ),
    (
         (
             _('Grundlagenpapier der Genossenschaft Wädichörbli'),
             _('das Grundlagenpapier der Genossenschaft Wädichörbli')
         ),
-        EXTRA_SUB_INFO,
+        GRUNDLAGEN,
         'subscription account-signup-accept'
     ),
     (
@@ -302,7 +292,7 @@ DOCUMENTS = [
             _('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'),
             _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')
         ),
-        ACTIVITY_AREA_INFO,
+        REGELUNGEN,
         'subscription account-signup-accept'
     ),
 ]
