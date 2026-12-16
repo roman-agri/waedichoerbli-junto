@@ -4,6 +4,7 @@ Django settings for waedichoerbli project.
 
 import os
 from django.core.mail import send_mail
+from django.utils.translation import gettext_lazy as _
 from juntagrico import defaults
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
@@ -191,7 +192,7 @@ ORGANISATION_ADDRESS = {"name":"Genossenschaft Wädichörbli",
             "zip" : "8833",
             "city" : "Samstagern",
             "extra" : "Tel. 077 485 67 78"}
-ORGANISATION_PHONE = {"077 485 67 78"}      
+ORGANISATION_PHONE = "077 485 67 78"     
       
 """
  Accounting
@@ -202,7 +203,7 @@ ORGANISATION_BANK_CONNECTION = {"PC" : "46-110-7",
             "NAME" : "Alternative Bank Schweiz AG",
             "ESR" : "01-9252-0"}
 CURRENCY= "CHF {}"         
-SHARE_PRICE = "300"
+SHARE_PRICE = 300
 
 BUSINESS_YEAR_START = {"day":1, "month":6}
 BUSINESS_YEAR_CANCELATION_MONTH = 2
@@ -232,7 +233,7 @@ EMAILS = {
     Jobs
 """    
 ASSIGNMENT_UNIT = "HOURS"
-ALLOW_JOB_UNSUBSCRIBE="False"
+ALLOW_JOB_UNSUBSCRIBE=False
 
 """
     Depots
@@ -244,9 +245,9 @@ DEPOT_LIST_GENERATION_DAYS = [6]
 """
 VOCABULARY = defaults.german(
               package=('Kiste','Kisten','f'),
-              assignment=('Arbeitseinsatz','Arbeitseinsätze','m')
-              assignment_pl=('Arbeitseinsätze'),
-              } 
+              assignment=('Arbeitseinsatz','Arbeitseinsatz','m'),
+              assignment_pl='Arbeitseinsätze',
+              )
 
 """
    Juntagrico-Billing
@@ -261,7 +262,7 @@ DUEDATE_NOTICE_URL= ""
 """
 
 
-  if os.environ.get('JUNTAGRICO_STAGING') == '1':
+if JUNTAGRICO_STAGING == '1':
     # staging css einbinden
     STYLES['static'].append('waedichoerbli/css/staging.css')
     # staging URL erlauben
@@ -272,28 +273,45 @@ DUEDATE_NOTICE_URL= ""
 """
    External Documents
 """
-BUSINESS_REGULATIONS = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
-BYLAWS = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
-EXTRA_SUB_INFO = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
-ACTIVITY_AREA_INFO = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
-
-DOCUMENTS=[
-    ((_('Betriebsreglement'), _('das Betriebsreglement')), BUSINESS_REGULATIONS, 'membership-signup-accept account subscription account-signup-accept'),
-    ((_('Statuten'), _('die Statuten')), BYLAWS, 'membership-signup-accept account subscription account-signup-accept'),
-    (_('Grundlagenpapier der Genossenschaft Wädichörbli'), EXTRA_SUB_INFO, 'membership-signup-accept account subscription account-signup-accept'),
-    (_('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'), ACTIVITY_AREA_INFO, 'membership-signup-accept account subscription account-signup-accept'),
-    """
-    ((_('DSGVO Infos'), _('die DSGVO Infos')), GDPR_INFO, 'account-signup-accept subscription'),
-    (_('Häufig gestellte Fragen'), FAQ_DOC, 'account subscription'),
-    """
-]
-
-#Die GrundlagenPapiere sind fix codiert im templates/juntagrico/signup/member.html & 
-#                                          templates/juntagrico/snippets/documents.html
+BETRIEBSREGLEMENT = "https://waedichoerbli.ch/dokumente/Betriebsreglement_Waedichoerbli.pdf"
+STATUTEN = "https://waedichoerbli.ch/dokumente/Statuten_Waedichoerbli.pdf"
 GRUNDLAGEN = "https://waedichoerbli.ch/dokumente/Grundlagenpapier_Waedichoerbli.pdf"
-ABO_REGELUNGEN="https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
+REGELUNGEN = "https://waedichoerbli.ch/dokumente/GmbH Abo Regelungen_2027.pdf"
 
-
+DOCUMENTS = [
+   (
+        (
+            _('Betriebsreglement der Genossenschaft Wädichörbli'),
+            _('das Betriebsreglement der Genossenschaft Wädichörbli')
+        ),
+        BETRIEBSREGLEMENT,
+        'subscription account-signup-accept'
+    ),
+   (
+        (
+            _('Statuten der Genossenschaft Wädichörbli'),
+            _('die Statuten der Genossenschaft Wädichörbli')
+        ),
+        STATUTEN,
+        'subscription account-signup-accept'
+    ),
+    (
+        (
+            _('Grundlagenpapier der Genossenschaft Wädichörbli'),
+            _('das Grundlagenpapier der Genossenschaft Wädichörbli')
+        ),
+        GRUNDLAGEN,
+        'subscription account-signup-accept'
+    ),
+    (
+        (
+            _('Abo Regelungen der Bio Solawi Oberschwandenhof GmbH'),
+            _('die Abo Regelungen der Bio Solawi Oberschwandenhof GmbH')
+        ),
+        REGELUNGEN,
+        'subscription account-signup-accept'
+    ),
+]
 
 LOGGING = {
     'version': 1,
